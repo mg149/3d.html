@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart WebAR Viewer</title>
+  <script>
+    function detectDevice() {
+      const ua = navigator.userAgent;
+      
+      if (/iPhone|iPad|iPod/i.test(ua)) {
+        // iOS → USDZ AR Quick Look
+        window.location.href = "https://limewire.com/d/zsLmV#ADJkPN8WnB";
+      } 
+      else if (/Android/i.test(ua)) {
+        // Android → Google Scene Viewer with GLB
+        window.location.href = "intent://arvr.google.com/scene-viewer/1.0?file=https://limewire.com/d/Xf5pX#TBcXsWcGVK#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=https://mg149.github.io/webar-model/fallback.html;end;";
+      } 
+      else {
+        // Desktop or unsupported → fallback 3D viewer
+        window.location.href = "fallback.html";
+      }
+    }
+    window.onload = detectDevice;
+  </script>
+</head>
+<body>
+  <h2 style="text-align:center;">Loading your AR experience...</h2>
+</body>
+</html>
